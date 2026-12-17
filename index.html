@@ -3,129 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="热力学与统计物理学课程：二维材料制备与保存的 AI 互动记录">
-  <title>热统课程 · AI 互动记录</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta http-equiv="refresh" content="0; url=https://x0bl4cbjg4.brewpage.app/">
+  <title>正在打开在线编辑版…</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #17211b;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(29, 107, 82, .12), transparent 26rem),
+        #f3f5f0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      text-align: center;
+    }
+    main {
+      width: min(560px, 100%);
+      padding: 34px 28px;
+      background: #fff;
+      border: 1px solid #dde4db;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(20, 35, 27, .08);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      color: #134a39;
+      background: #e7f2ec;
+      border: 1px solid #c6e0d1;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+    p {
+      margin: 0 0 12px;
+      color: #526057;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    a {
+      color: #1d6b52;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .small {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: #7d8a81;
+    }
+    .button {
+      display: inline-block;
+      margin: 8px 0 6px;
+      padding: 10px 18px;
+      color: #fff;
+      background: #1d6b52;
+      border-radius: 10px;
+    }
+    .button:hover { text-decoration: none; background: #134a39; }
+  </style>
 </head>
 <body>
-  <div class="app" id="app">
-    <aside class="sidebar" id="sidebar" aria-label="筛选与导航">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">ΔS</div>
-        <div>
-          <h1>热统课程 · AI 互动记录</h1>
-          <p>二维材料的制备与保存</p>
-        </div>
-      </div>
-
-      <div class="sidebar-scroll">
-        <section class="panel">
-          <div class="panel-title">
-            <span>显示范围</span>
-            <span class="hint">仅保留课程相关内容</span>
-          </div>
-          <div class="scope-switch" id="scopeSwitch" role="group" aria-label="显示范围"></div>
-          <p class="scope-note" id="scopeNote"></p>
-        </section>
-
-        <section class="panel">
-          <div class="panel-title">
-            <span>对话</span>
-            <span class="hint" id="convHint">5 段记录</span>
-          </div>
-          <nav class="conv-list" id="convList" aria-label="对话列表"></nav>
-        </section>
-
-        <section class="panel">
-          <div class="panel-title"><span>搜索与显示</span></div>
-          <label class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-4.2-4.2"></path>
-            </svg>
-            <input id="searchInput" type="search" placeholder="搜索当前对话..." autocomplete="off" aria-label="搜索当前对话">
-            <kbd>/</kbd>
-          </label>
-          <div class="switch-row">
-            <div class="switch-label">
-              显示 AI 过程更新
-              <small>默认只显示提问与最终回答</small>
-            </div>
-            <label class="switch" aria-label="显示 AI 过程更新">
-              <input id="progressSwitch" type="checkbox">
-              <span class="slider"></span>
-            </label>
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-title"><span>内容概览</span></div>
-          <div class="mini-stats" id="miniStats"></div>
-        </section>
-      </div>
-
-      <div class="sidebar-footer">
-        热力学与统计物理学课程 · 小组汇报<br>
-        二维材料的制备与保存
-      </div>
-    </aside>
-
-    <div class="main-wrap">
-      <header class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="打开筛选栏">☰</button>
-        <div class="topbar-title">互动记录</div>
-        <div class="top-actions">
-          <button class="btn ghost" id="infoBtn">说明</button>
-          <button class="btn ghost" id="presentBtn">演示模式</button>
-          <button class="btn ghost" id="printBtn">打印 / PDF</button>
-        </div>
-      </header>
-
-      <main class="content" id="content">
-        <section class="view" id="recordsView">
-          <div id="convHeader"></div>
-          <div class="toolbar" id="toolbar">
-            <div class="toolbar-left">
-              <span class="result-count" id="resultCount"></span>
-              <span class="hidden-note" id="hiddenNote"></span>
-            </div>
-            <div class="toolbar-right">
-              <button class="btn tiny" id="expandAllBtn">展开全部</button>
-              <button class="btn tiny" id="collapseAllBtn">收起全部</button>
-            </div>
-          </div>
-          <div class="transcript" id="transcript"></div>
-          <div class="empty-state" id="emptyState" hidden></div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="infoTitle">关于这份互动记录</h3>
-        <button class="modal-close" id="infoClose" type="button" aria-label="关闭说明">×</button>
-      </div>
-      <p>本页从 5 段 AI 互动记录中筛选出与热力学与统计物理学课程相关的内容，共 <strong>321 条</strong>消息。</p>
-      <div class="modal-stats">
-        <div class="modal-stat core"><span class="num">117</span><span class="label">核心热统</span></div>
-        <div class="modal-stat course"><span class="num">204</span><span class="label">课程汇报</span></div>
-        <div class="modal-stat"><span class="num">321</span><span class="label">课程相关合计</span></div>
-      </div>
-      <p><strong>核心热统</strong>直接讨论热力学 / 统计物理的概念、公式、模型、文献物理数据和物理论证；<strong>课程汇报</strong>包括文献检索、材料与封装历史、PPT / Word 制作、版式与引用核对等。</p>
-      <p>为保持页面简洁，默认只显示“提问 + 最终回答”，隐藏了 AI 的过程更新；可以在左侧打开“显示 AI 过程更新”查看。与课程无关的工具操作记录已删除。</p>
-      <p>第 1 段为 Codex 会话中与课程相关的部分；后 4 段为公开分享对话的筛选节选。</p>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="markdown.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <main>
+    <span class="badge">热统课程 · AI 互动记录</span>
+    <h1>正在打开在线编辑版…</h1>
+    <p>任何人进入后，都可以点击右上角“编辑”修改内容。</p>
+    <p><a class="button" href="https://x0bl4cbjg4.brewpage.app/">进入在线编辑版</a></p>
+    <p>如果没有自动跳转，请点击上面的按钮。</p>
+    <p class="small">永久只读备份：<a href="readonly/">readonly/</a></p>
+  </main>
+  <script>
+    window.location.replace("https://x0bl4cbjg4.brewpage.app/");
+  </script>
 </body>
 </html>
